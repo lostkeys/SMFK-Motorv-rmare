@@ -8,18 +8,23 @@ def has_booking_in_next_two_hours(json_file):
     with open(json_file, 'r') as file:
         data = json.load(file)
 
-    # Get current time
-    now = datetime.now()
+    # Use timezone-aware datetimes to match v4 ISO timestamps
+    now = datetime.now().astimezone()
     two_hours_later = now + timedelta(hours=2)
 
-    # Loop through active bookings
-    for booking in data.get("getBookingsResult", {}).get("activeBookings", []):
+    # Loop through v4 bookings
+    for booking in data.get("bookings", []):
         try:
-            b_start = datetime.strptime(booking["bStart"], "%Y-%m-%d %H:%M:%S")
+            # v4 structure: bookings[].times.start_local (ISO 8601 with offset)
+            start_local = booking["times"]["start_local"]
+            b_start = datetime.fromisoformat(start_local)
+            if b_start.tzinfo is None:
+                b_start = b_start.replace(tzinfo=now.tzinfo)
+
             if now <= b_start <= two_hours_later:
                 return True  # A booking starts within the next two hours
-        except ValueError:
-            print(f"Invalid date format for booking: {booking['bStart']}")
+        except (KeyError, TypeError, ValueError):
+            print(f"Invalid booking data: {booking}")
 
     return False  # No bookings in the next two hours
 

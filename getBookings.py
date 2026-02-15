@@ -2,30 +2,32 @@ import requests
 import json
 from datetime import datetime, timedelta
 
-# Define the API endpoint
-API_URL = "https://api.myweblog.se/api_v2.php"
+# Main API v4 endpoint
+API_URL = "https://api.myweblog.se/main/v4/bookings/"
+AUTH_TOKEN = "mwla1_krEDFd2U0WYmlps6kzSIK9KbAcIkH7m2y1GdeI8fE6C0w46REZzp9kAKxi4eprhY2007438544"
+OBJECT_ID = None  # Example: 529. Keep as None to fetch all objects.
 
-# Define the headers
+# Define the headers according to v4 docs
 headers = {
-    "qType": "getBookings",
-    "userName": "77-fredan",
-    "authToken": "mwla1_ljfuoWo2OUMPZY3f8KZ1xCvgI4fcccTxv91T6qVUkIJjGNzPyyQ6blnTpC5BOZ8j4228007807"
+    "Authorization": f"Bearer {AUTH_TOKEN}",
+    "Content-Type": "application/json",
 }
 
 # Calculate date range
 from_date = (datetime.now() - timedelta(days=1)).strftime("%Y-%m-%d")
 to_date = (datetime.now() + timedelta(days=7)).strftime("%Y-%m-%d")
 
-# Define the request payload
-payload = {
-    "aircraftID": "YOUR_AIRCRAFT_ID_HERE__OPTIONAL",
-    "from_date": from_date,
-    "to_date": to_date
+# Define the request query parameters according to v4 docs
+params = {
+    "date_from": from_date,
+    "date_to": to_date,
 }
+if OBJECT_ID is not None:
+    params["object_id"] = OBJECT_ID
 
 try:
-    # Send the POST request
-    response = requests.post(API_URL, headers=headers, data=payload, verify=True)
+    # Send the GET request
+    response = requests.get(API_URL, headers=headers, params=params, timeout=30, verify=True)
 
     # Check if the request was successful
     if response.status_code == 200:

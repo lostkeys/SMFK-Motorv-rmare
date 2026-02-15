@@ -1,47 +1,104 @@
 {
-    "getBookingsResult": {
-        "numberOfActiveBookings": 2,
-        "numberOfQueueBookings": 0,
-        "activeBookings": [
-            {
-                "bookingID": "1948465",
-                "aircraftID": "529",
-                "regnr": "SE-LAA",
-                "bStart": "2025-02-22 14:00:00",
-                "bEnd": "2025-02-22 16:00:00",
-                "bStartDT": "2025-02-22 14:00:00",
-                "bEndDT": "2025-02-22 16:00:00",
-                "bookingType": "PRIV",
-                "comments": "test",
-                "expectedAirborne": null,
-                "userID": "22764",
-                "userFullname": "Fredrik Danielsson",
-                "userEmail": "fredrik.danielsson@gmail.com",
-                "completeMobile": "+46(70)3229069",
-                "studentUserID": null,
-                "studentFullname": null,
-                "objectCategory": "0"
+    "auth_token": {
+        "description": "Motorv\u00e4rmare",
+        "owner": "Fredrik Danielsson, Skellefte\u00e5 Motorflygklubb"
+    },
+    "meta_information": {
+        "objects": 3
+    },
+    "bookings": [
+        {
+            "id": 2056256,
+            "times": {
+                "start_utc": "2026-02-15T10:00:00+00:00",
+                "start_local": "2026-02-15T11:00:00+01:00",
+                "end_utc": "2026-02-15T11:00:00+00:00",
+                "end_local": "2026-02-15T12:00:00+01:00"
             },
-            {
-                "bookingID": "1943294",
-                "aircraftID": "529",
-                "regnr": "SE-LAA",
-                "bStart": "2025-03-01 11:00:00",
-                "bEnd": "2025-03-01 13:00:00",
-                "bStartDT": "2025-03-01 11:00:00",
-                "bEndDT": "2025-03-01 13:00:00",
-                "bookingType": "PRIV",
-                "comments": "intro kort, Erik Lundholm +46 73-092 97 77, 30-\u00e5rspresent sambo",
-                "expectedAirborne": null,
-                "userID": "7262",
-                "userFullname": "Bo Eriksson",
-                "userEmail": null,
-                "completeMobile": "+46(70)6506421",
-                "studentUserID": null,
-                "studentFullname": null,
-                "objectCategory": "0"
-            }
-        ],
-        "queueBookings": []
-    }
+            "object": {
+                "id": 529,
+                "registration": "SE-LAA",
+                "type_designator": "P28A",
+                "organization_id": 77,
+                "organization_name": "Skellefte\u00e5 Motorflygklubb",
+                "category_id": 0,
+                "category_name": "Aircraft",
+                "timezone": "Europe/Stockholm"
+            },
+            "users": {
+                "booking_owner": {
+                    "id": 7271,
+                    "name": "Percy Lundberg",
+                    "email": "percy.l@hotmail.com",
+                    "user_mobile": "+46(70)6292564"
+                }
+            },
+            "type": "PRIV",
+            "is_primary": 1,
+            "expected_airborne": null,
+            "comment": null
+        },
+        {
+            "id": 2056480,
+            "times": {
+                "start_utc": "2026-02-15T11:00:00+00:00",
+                "start_local": "2026-02-15T12:00:00+01:00",
+                "end_utc": "2026-02-15T13:00:00+00:00",
+                "end_local": "2026-02-15T14:00:00+01:00"
+            },
+            "object": {
+                "id": 529,
+                "registration": "SE-LAA",
+                "type_designator": "P28A",
+                "organization_id": 77,
+                "organization_name": "Skellefte\u00e5 Motorflygklubb",
+                "category_id": 0,
+                "category_name": "Aircraft",
+                "timezone": "Europe/Stockholm"
+            },
+            "users": {
+                "booking_owner": {
+                    "id": 22764,
+                    "name": "Fredrik Danielsson",
+                    "email": "fredrik.danielsson@gmail.com",
+                    "user_mobile": "+46(70)3229069"
+                }
+            },
+            "type": "PRIV",
+            "is_primary": 1,
+            "expected_airborne": null,
+            "comment": null
+        },
+        {
+            "id": 2055476,
+            "times": {
+                "start_utc": "2026-02-16T10:00:00+00:00",
+                "start_local": "2026-02-16T11:00:00+01:00",
+                "end_utc": "2026-02-16T12:00:00+00:00",
+                "end_local": "2026-02-16T13:00:00+01:00"
+            },
+            "object": {
+                "id": 529,
+                "registration": "SE-LAA",
+                "type_designator": "P28A",
+                "organization_id": 77,
+                "organization_name": "Skellefte\u00e5 Motorflygklubb",
+                "category_id": 0,
+                "category_name": "Aircraft",
+                "timezone": "Europe/Stockholm"
+            },
+            "users": {
+                "booking_owner": {
+                    "id": 22764,
+                    "name": "Fredrik Danielsson",
+                    "email": "fredrik.danielsson@gmail.com",
+                    "user_mobile": "+46(70)3229069"
+                }
+            },
+            "type": "PRIV",
+            "is_primary": 1,
+            "expected_airborne": null,
+            "comment": "Checkout Thomas C"
+        }
+    ]
 }
