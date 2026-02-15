@@ -1,0 +1,47 @@
+{
+    "getBookingsResult": {
+        "numberOfActiveBookings": 2,
+        "numberOfQueueBookings": 0,
+        "activeBookings": [
+            {
+                "bookingID": "1948465",
+                "aircraftID": "529",
+                "regnr": "SE-LAA",
+                "bStart": "2025-02-22 14:00:00",
+                "bEnd": "2025-02-22 16:00:00",
+                "bStartDT": "2025-02-22 14:00:00",
+                "bEndDT": "2025-02-22 16:00:00",
+                "bookingType": "PRIV",
+                "comments": "test",
+                "expectedAirborne": null,
+                "userID": "22764",
+                "userFullname": "Fredrik Danielsson",
+                "userEmail": "fredrik.danielsson@gmail.com",
+                "completeMobile": "+46(70)3229069",
+                "studentUserID": null,
+                "studentFullname": null,
+                "objectCategory": "0"
+            },
+            {
+                "bookingID": "1943294",
+                "aircraftID": "529",
+                "regnr": "SE-LAA",
+                "bStart": "2025-03-01 11:00:00",
+                "bEnd": "2025-03-01 13:00:00",
+                "bStartDT": "2025-03-01 11:00:00",
+                "bEndDT": "2025-03-01 13:00:00",
+                "bookingType": "PRIV",
+                "comments": "intro kort, Erik Lundholm +46 73-092 97 77, 30-\u00e5rspresent sambo",
+                "expectedAirborne": null,
+                "userID": "7262",
+                "userFullname": "Bo Eriksson",
+                "userEmail": null,
+                "completeMobile": "+46(70)6506421",
+                "studentUserID": null,
+                "studentFullname": null,
+                "objectCategory": "0"
+            }
+        ],
+        "queueBookings": []
+    }
+}
